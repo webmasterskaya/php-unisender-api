@@ -94,7 +94,29 @@ $unisender = new Client(
 );
 ```
 
-Все зависимости после API-ключа необязательны. Язык ответа — `ru` или `en`. Старый формат `new Client($key, ['lang' => 'en'])` сохранён.
+Все зависимости после API-ключа необязательны. Язык ответа — `ru` или `en`.
+
+## Триггер сценария автоматизации
+
+Для [API-триггера сценария](https://www.unisender.com/ru/support/omnikanalnost/kak-ispolzovat-api-trigger/)
+используйте `AutomationClient`. У каждого сценария свой URL. Храните их в закрытых настройках проекта под именами сценариев.
+
+```php
+use Webmasterskaya\Unisender\AutomationClient;
+
+$automation = new AutomationClient($triggerUrls['abandoned_cart']);
+$accepted = $automation->trigger(['email' => 'user@example.com']);
+```
+
+SDK автоматически находит установленный PSR-18-клиент и фабрики PSR-17. При необходимости передайте их в конструктор.
+`true` означает, что UniSender принял запрос на запуск сценария. Для уже подготовленного JSON используйте `sendJson()`.
+
+Для обратного прокси передайте `baseUri: 'https://proxy.example.com/unisender/'` в конструктор.
+Клиент добавит к этому адресу путь триггера.
+Обычный HTTP-прокси настраивается в переданном PSR-18-клиенте.
+
+Необязательный аргумент `logger` принимает PSR-3-логгер. В журнал попадают событие и HTTP-статус.
+При отсутствии логгера используется `NullLogger`.
 
 ## Ошибки
 
